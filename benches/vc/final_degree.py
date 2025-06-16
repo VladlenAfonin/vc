@@ -122,10 +122,14 @@ def main() -> int:
     fig, ax = plt.subplots()
     # ax.set_yscale("log")
     ax.set_xlabel("Степень финального многочлена")
-    ax.set_ylabel("Время выполнения, мс")
+    ax.set_ylabel("Время выполнения, мин")
     ax.set_xticks([2**x for x in final_degree_logs[-4:]])
     ax.set_xticklabels([f"$2^{{{x:.0f}}}$" for x in final_degree_logs[-4:]])
-    ax.plot([2**x for x in final_degree_logs], prover_times, label="Доказывающий")
+    ax.plot(
+        [2**x for x in final_degree_logs],
+        prover_times / 1_000 / 60,
+        label="Доказывающий",
+    )
     # ax.plot([2**x for x in final_degree_logs], verifier_times, label="Проверяющий")
     ax.legend()
     fig.subplots_adjust(bottom=0.15, left=0.14, top=0.94, right=0.94)
