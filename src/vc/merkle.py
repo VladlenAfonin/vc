@@ -6,7 +6,6 @@ import pickle
 import typing
 
 import galois
-import galois.typing
 import numpy
 import pymerkle
 

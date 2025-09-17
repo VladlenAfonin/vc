@@ -24,7 +24,8 @@ dependencies = [
     "galois",
     "numpy",
     "pymerkle",
-    "numba"
+    "numba",
+    "gostcrypto"
 ]
 classifiers = [
     "Development Status :: 1 - Planning",

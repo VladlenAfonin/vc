@@ -6,6 +6,7 @@ import logging
 import pickle
 import typing
 
+import gostcrypto
 import galois
 import numpy
 
@@ -14,7 +15,6 @@ from vc.logging import function_begin, function_end, parameter_received
 
 logger = logging.getLogger(__name__)
 BYTE_SIZE_BITS = 8
-
 
 @dataclasses.dataclass(init=False, slots=True)
 class Sponge:
@@ -241,10 +241,13 @@ class Sponge:
         self._additional_state += n
 
         current_state = self._serialize()
-        result = hashlib.shake_256(
-            current_state + self._additional_state.to_bytes(4) + postfix
-        ).digest(n)
+        hash_function = gostcrypto.gosthash.new("streebog256")
+        data = current_state + self._additional_state.to_bytes(4) + postfix
+        hash_function.update(
+            bytearray(data)
+        )
+        result = hash_function.digest()
 
         logger.debug(function_end(self._squeeze.__name__))
 
-        return result
+        return bytes(result)
