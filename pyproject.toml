@@ -58,6 +58,7 @@ test = [
     "pytest"
 ]
 bench = [
+"scienceplots",
     "matplotlib",
     "tqdm"
 ]
